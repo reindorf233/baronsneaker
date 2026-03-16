@@ -1,0 +1,21 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.12",
+  "base_commit_sha": "58f64b7180f2183a0f4789bdd264ef858cd1a195",
+  "prompts": {
+    "2b1b64e9519a819b": {
+      "agent_id": {
+        "tool": "windsurf",
+        "id": "10636f13-4d45-4623-85eb-68da1c9fab67",
+        "model": "unknown"
+      },
+      "human_author": "Deriv AI Bot <bot@example.com>",
+      "messages": [],
+      "total_additions": 298,
+      "total_deletions": 0,
+      "accepted_lines": 298,
+      "overriden_lines": 0
+    }
+  }
+}
