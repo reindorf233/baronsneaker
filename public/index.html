@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Baron Sneakers — Accra, Ghana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ── HEADER ─────────────────────────────── -->
+<header>
+  <div class="hdr">
+    <div class="logo" onclick="go('home')">
+      <div class="logomark">BS</div>
+      <div>
+        <div class="logoname">BARON</div>
+        <div class="logosub">Sneakers · GH</div>
+      </div>
+    </div>
+    <nav>
+      <button class="nb on" id="nb-home"  onclick="go('home')">Home</button>
+      <button class="nb"    id="nb-shop"  onclick="go('shop')">Shop</button>
+      <button class="nb"    id="nb-admin" onclick="go('admin')" style="display:none">Admin ⚙</button>
+    </nav>
+    <div class="hactions">
+      <button class="signinbtn" id="auth-btn" onclick="openAuth()">Sign In</button>
+      <button class="ibtn" onclick="openDrawer()">
+        🛒<span class="cbadge" id="cbadge" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── HOME PAGE ─────────────────────────────── -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-eyebrow">Accra, Ghana · Premium Sneakers · Fresh Drops Daily</div>
+    <h1 class="hero-h1">BARON</h1>
+    <p class="hero-h2">Sneakers</p>
+    <div class="hero-rule"></div>
+    <p class="hero-p">Direct from supplier to your feet — the freshest kicks in Accra, priced in GHS.</p>
+    <div class="hero-btns">
+      <button class="hbtn hbtn-p" onclick="go('shop')">Shop Collection</button>
+      <button class="hbtn hbtn-s" onclick="openModal('wmodal')">Wholesale Access ↗</button>
+    </div>
+    <div class="scroll-cue">scroll ↓</div>
+  </section>
+
+  <div class="sec">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Fresh Drops</div>
+        <h2 class="sec-title">New Arrivals</h2>
+      </div>
+      <button class="link-faint" onclick="go('shop')">View all →</button>
+    </div>
+    <div class="pgrid" id="home-grid">
+      <div class="skeleton"></div><div class="skeleton"></div>
+      <div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+  </div>
+
+  <div class="wsstrip">
+    <div class="wsinner">
+      <div class="eyebrow" style="margin-bottom:10px">For Businesses</div>
+      <h2 class="wstitle">Buy Wholesale</h2>
+      <p class="wsdesc">Unlock bulk pricing, PDF invoices, and exclusive stock alerts. Join Ghana's premier sneaker wholesale network.</p>
+      <div class="wsperks">
+        <div class="perk"><div class="perkicon">📦</div><div class="perklabel">MOQ 6 Pairs</div></div>
+        <div class="perk"><div class="perkicon">🏷️</div><div class="perklabel">Wholesale Pricing</div></div>
+        <div class="perk"><div class="perkicon">🧾</div><div class="perklabel">PDF Invoices</div></div>
+        <div class="perk"><div class="perkicon">📲</div><div class="perklabel">WhatsApp Updates</div></div>
+      </div>
+      <button class="hbtn hbtn-s" style="padding:13px 32px" onclick="openModal('wmodal')">Apply for Access</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="flogo">BARON</div>
+    <div class="fmeta">© 2025 Baron Sneakers · Accra, Ghana</div>
+    <div style="margin-top:16px">
+      <button onclick="go('admin')" class="admin-footer-link">ADMIN LOGIN</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ── SHOP PAGE ─────────────────────────────── -->
+<div class="page" id="page-shop">
+  <div class="sec" style="padding-top:38px">
+    <div class="sec-head" style="margin-bottom:18px">
+      <div>
+        <div class="eyebrow">All Collections</div>
+        <h1 class="sec-title" style="font-family:var(--display)">Shop</h1>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="tl">
+        <span class="rcount" id="rcount">Loading...</span>
+        <button class="fchip on" onclick="filterBy('all',this)">All</button>
+        <button class="fchip" onclick="filterBy('jordan',this)">Jordan</button>
+        <button class="fchip" onclick="filterBy('nike',this)">Nike</button>
+        <button class="fchip" onclick="filterBy('adidas',this)">Adidas</button>
+        <button class="fchip" onclick="filterBy('new balance',this)">New Balance</button>
+      </div>
+      <select class="sortsel" onchange="sortBy(this.value)">
+        <option value="">Featured</option>
+        <option value="price-asc">Price: Low → High</option>
+        <option value="price-desc">Price: High → Low</option>
+        <option value="name-asc">Name A–Z</option>
+      </select>
+    </div>
+    <div class="pgrid" id="shop-grid">
+      <div class="skeleton"></div><div class="skeleton"></div>
+      <div class="skeleton"></div><div class="skeleton"></div>
+      <div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ADMIN PAGE ─────────────────────────────── -->
+<div class="page" id="page-admin">
+  <div class="aheader">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="logomark" style="width:30px;height:30px;font-size:13px">BS</div>
+      <span class="mono" style="font-size:11px;color:var(--muted)">Baron Admin Panel</span>
+    </div>
+    <div class="anav">
+      <button class="anbtn on" onclick="showAtab('dashboard',this)">Dashboard</button>
+      <button class="anbtn" onclick="showAtab('products',this)">Products</button>
+      <button class="anbtn" onclick="showAtab('orders',this)">Orders</button>
+      <button class="anbtn" onclick="showAtab('settings',this)">Settings</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="mono" style="font-size:10px;color:var(--muted)" id="admin-label"></span>
+      <button class="abtn abtn-s" style="padding:6px 14px;font-size:11px" onclick="doAdminLogout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="abody" id="atab-dashboard">
+    <div style="margin-bottom:20px">
+      <div class="eyebrow" style="margin-bottom:4px">Welcome back</div>
+      <h2 style="font-family:var(--display);font-size:1.65rem;font-weight:700">Dashboard</h2>
+    </div>
+    <div class="astats" id="admin-stats">
+      <div class="astat"><div class="aslabel">Revenue (GHS)</div><div class="asval" id="stat-revenue">—</div></div>
+      <div class="astat"><div class="aslabel">Total Orders</div><div class="asval" id="stat-orders">—</div></div>
+      <div class="astat"><div class="aslabel">Products</div><div class="asval" id="stat-products">—</div></div>
+      <div class="astat"><div class="aslabel">CFA Rate</div><div class="asval" id="stat-rate">—</div></div>
+    </div>
+    <div class="aactions">
+      <button class="abtn abtn-p" onclick="openModal('qamodal')">⚡ Quick Add from WhatsApp</button>
+      <button class="abtn abtn-s" onclick="showAtab('products',document.querySelector('.anbtn:nth-child(2)'));openModal('newproduct-modal')">+ New Product</button>
+    </div>
+    <div class="mono" style="font-size:10px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px">Recent Orders</div>
+    <table class="atable">
+      <thead><tr><th>Order #</th><th>Customer</th><th>Total</th><th>Method</th><th>Status</th></tr></thead>
+      <tbody id="recent-orders-body"><tr><td colspan="5" style="color:var(--muted);text-align:center;padding:20px">Loading...</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- Products tab -->
+  <div class="abody" id="atab-products" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div>
+        <div class="eyebrow" style="margin-bottom:4px">Inventory</div>
+        <h2 style="font-family:var(--display);font-size:1.65rem;font-weight:700">Products</h2>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="abtn abtn-p" onclick="openModal('qamodal')">⚡ Quick Add</button>
+      </div>
+    </div>
+    <table class="atable">
+      <thead><tr><th>Name</th><th>CFA Price</th><th>GHS Retail</th><th>Stock</th><th>Status</th><th></th></tr></thead>
+      <tbody id="admin-product-table"><tr><td colspan="6" style="color:var(--muted);text-align:center;padding:20px">Loading...</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- Orders tab -->
+  <div class="abody" id="atab-orders" style="display:none">
+    <div style="margin-bottom:20px">
+      <div class="eyebrow" style="margin-bottom:4px">Manage</div>
+      <h2 style="font-family:var(--display);font-size:1.65rem;font-weight:700">Orders</h2>
+    </div>
+    <table class="atable">
+      <thead><tr><th>Order #</th><th>Customer</th><th>Phone</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead>
+      <tbody id="all-orders-body"><tr><td colspan="7" style="color:var(--muted);text-align:center;padding:20px">Loading...</td></tr></tbody>
+    </table>
+  </div>
+
+  <!-- Settings tab -->
+  <div class="abody" id="atab-settings" style="display:none">
+    <div style="margin-bottom:20px">
+      <div class="eyebrow" style="margin-bottom:4px">Configuration</div>
+      <h2 style="font-family:var(--display);font-size:1.65rem;font-weight:700">Settings</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">
+      <div class="settings-card">
+        <div class="settings-label">Pricing Defaults</div>
+        <div class="fg"><label class="flabel">CFA → GHS Exchange Rate</label><input class="finput" id="set-rate" type="number" step="0.1"></div>
+        <div class="fg"><label class="flabel">Markup %</label><input class="finput" id="set-markup" type="number"></div>
+        <div class="fg"><label class="flabel">Auto-round GHS to nearest</label>
+          <select class="finput" id="set-round"><option value="10">10</option><option value="5">5</option><option value="50">50</option></select>
+        </div>
+        <button class="abtn abtn-p" style="width:100%;padding:11px" onclick="saveSettings()">Save Pricing</button>
+      </div>
+      <div class="settings-card">
+        <div class="settings-label">Wholesale Settings</div>
+        <div class="fg"><label class="flabel">Global MOQ (pairs)</label><input class="finput" id="set-moq" type="number"></div>
+        <div class="fg"><label class="flabel">Shipping — Accra (GHS)</label><input class="finput" id="set-ship-accra" type="number"></div>
+        <div class="fg"><label class="flabel">Shipping — Other (GHS)</label><input class="finput" id="set-ship-other" type="number"></div>
+        <div class="fg"><label class="flabel">WhatsApp Number</label><input class="finput" id="set-whatsapp" type="tel" placeholder="+233244000000"></div>
+        <button class="abtn abtn-p" style="width:100%;padding:11px" onclick="saveSettings()">Save Settings</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MODALS ══════════ -->
+
+<!-- Cart Drawer -->
+<div class="doverlay" id="doverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="dhead"><span class="dtitle">Your Cart</span><button class="xbtn" onclick="closeDrawer()">×</button></div>
+  <div class="dbody" id="cart-body"></div>
+  <div class="dfooter" id="cart-footer" style="display:none">
+    <div class="crow"><span style="color:var(--muted)">Subtotal</span><span id="cart-sub">GHS 0</span></div>
+    <div class="crow"><span style="color:var(--muted)">Shipping (Accra)</span><span>GHS 30</span></div>
+    <div class="ctotal"><span>Total</span><span id="cart-total">GHS 30</span></div>
+    <button class="paybtn paybtn-card" onclick="startCheckout('card')">💳 Pay with Card</button>
+    <button class="paybtn paybtn-momo" onclick="startCheckout('momo')">📱 Pay with MTN MoMo</button>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div class="moverlay" id="auth-modal">
+  <div class="modal">
+    <div class="mhead"><span class="mtitle" id="auth-title">Sign In</span><button class="xbtn" onclick="closeModal('auth-modal')">×</button></div>
+    <div class="mbody" id="auth-body"></div>
+  </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="moverlay" id="admin-login-modal">
+  <div class="modal">
+    <div class="mhead">
+      <div>
+        <div class="mono" style="font-size:9px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-bottom:5px">Owner Access Only</div>
+        <span class="mtitle">Admin Sign In</span>
+      </div>
+      <button class="xbtn" onclick="closeModal('admin-login-modal')">×</button>
+    </div>
+    <div class="mbody">
+      <div class="info-box" style="margin-bottom:18px">
+        🔒 Restricted to the store owner. Customers use the
+        <span onclick="closeModal('admin-login-modal');openAuth()" style="color:#fff;cursor:pointer;text-decoration:underline">Sign In</span> button.
+      </div>
+      <div class="fg"><label class="flabel">Email</label>
+        <input class="finput" type="email" id="admin-email-input" placeholder="baronsoftlife@gmail.com" onkeydown="if(event.key==='Enter')document.getElementById('admin-pw-input').focus()">
+      </div>
+      <div class="fg"><label class="flabel">Password</label>
+        <input class="finput" type="password" id="admin-pw-input" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doAdminLogin()">
+      </div>
+      <div class="error-box" id="admin-login-err" style="display:none">✗ Incorrect email or password.</div>
+      <div class="mbtns">
+        <button class="mbtnp" id="admin-login-btn" onclick="doAdminLogin()">Access Admin Panel →</button>
+        <button class="mbtno" onclick="closeModal('admin-login-modal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Product Detail Modal -->
+<div class="moverlay" id="pd-modal">
+  <div class="modal wide">
+    <div class="mhead"><span class="mtitle">Product Details</span><button class="xbtn" onclick="closeModal('pd-modal')">×</button></div>
+    <div class="mbody" style="padding:0"><div id="pd-content"></div></div>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="moverlay" id="checkout-modal">
+  <div class="modal">
+    <div class="mhead"><span class="mtitle" id="checkout-title">Checkout</span><button class="xbtn" onclick="closeModal('checkout-modal')">×</button></div>
+    <div class="mbody" id="checkout-body"></div>
+  </div>
+</div>
+
+<!-- Wholesale Modal -->
+<div class="moverlay" id="wmodal">
+  <div class="modal">
+    <div class="mhead"><span class="mtitle">Wholesale Access</span><button class="xbtn" onclick="closeModal('wmodal')">×</button></div>
+    <div class="mbody">
+      <p style="color:var(--muted);font-size:13.5px;line-height:1.7;margin-bottom:18px">Join our wholesale programme — bulk pricing, PDF invoices, WhatsApp stock alerts.</p>
+      <div class="fg"><label class="flabel">Business Name</label><input class="finput" type="text" id="ws-biz" placeholder="Accra Kicks Ltd."></div>
+      <div class="fg"><label class="flabel">Contact Name</label><input class="finput" type="text" id="ws-name" placeholder="Your name"></div>
+      <div class="fg"><label class="flabel">Email</label><input class="finput" type="email" id="ws-email" placeholder="business@example.com"></div>
+      <div class="fg"><label class="flabel">WhatsApp Number</label><input class="finput" type="tel" id="ws-wa" placeholder="+233 24 000 0000"></div>
+      <div class="fg"><label class="flabel">Expected Monthly Volume (pairs)</label><input class="finput" type="number" id="ws-vol" placeholder="e.g. 50"></div>
+      <div class="mbtns">
+        <button class="mbtnp" onclick="submitWholesale()">Submit Application</button>
+        <button class="mbtno" onclick="closeModal('wmodal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Add Modal -->
+<div class="moverlay" id="qamodal">
+  <div class="modal wide">
+    <div class="mhead"><span class="mtitle">⚡ Quick Add from WhatsApp</span><button class="xbtn" onclick="closeModal('qamodal')">×</button></div>
+    <div class="mbody">
+      <!-- Step 1: Paste message -->
+      <div id="qa-step1">
+        <p style="color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:16px">
+          Paste the supplier WhatsApp message. Baron auto-parses the CFA price, calculates GHS cost and suggests retail.
+        </p>
+        <div class="fg"><label class="flabel">Supplier Message</label>
+          <textarea class="finput" rows="5" id="qa-text" placeholder="e.g. Jordan 1 High Red/Black, sizes 40-45, price 18.000 CFA 🔥"></textarea>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="fg"><label class="flabel">Exchange Rate Override</label><input class="finput" type="number" step="0.1" value="22.8" id="qa-rate"></div>
+          <div class="fg"><label class="flabel">Markup % Override</label><input class="finput" type="number" value="30" id="qa-markup"></div>
+        </div>
+        <div class="mbtns">
+          <button class="mbtnp" onclick="qaStep1()">Parse & Preview →</button>
+          <button class="mbtno" onclick="closeModal('qamodal')">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Review & publish -->
+      <div id="qa-step2" style="display:none">
+        <div class="mono" style="font-size:10px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px">Parsed Result</div>
+        <div class="qapreview" id="qa-preview"></div>
+
+        <div class="mono" style="font-size:10px;color:rgba(255,217,61,.8);letter-spacing:.18em;text-transform:uppercase;margin-bottom:9px;margin-top:16px">⚠ Possible Duplicates</div>
+        <div id="qa-dups"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+          <div class="fg"><label class="flabel">Product Name *</label><input class="finput" type="text" id="qa-name" placeholder="e.g. Air Jordan 1 High"></div>
+          <div class="fg"><label class="flabel">Colorway</label><input class="finput" type="text" id="qa-color" placeholder="e.g. Red/Black"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="fg"><label class="flabel">Brand</label><input class="finput" type="text" id="qa-brand" placeholder="e.g. Jordan"></div>
+          <div class="fg"><label class="flabel">Style</label>
+            <select class="finput" id="qa-style"><option>Low</option><option>High</option><option>Dunk</option><option>Jordan1</option><option>Other</option></select>
+          </div>
+        </div>
+        <div class="fg"><label class="flabel">Sizes & Quantities</label>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px" id="qa-sizes"></div>
+        </div>
+        <div class="fg"><label class="flabel">Tag</label>
+          <select class="finput" id="qa-tag"><option value="">None</option><option>NEW</option><option>HOT</option><option>LIMITED</option><option>SALE</option></select>
+        </div>
+        <div id="qa-err" class="error-box" style="display:none"></div>
+        <div class="mbtns" style="margin-top:20px">
+          <button class="mbtnp" id="qa-publish-btn" onclick="qaPublish()">✓ Publish Product</button>
+          <button class="mbtno" onclick="qaReset()">← Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
